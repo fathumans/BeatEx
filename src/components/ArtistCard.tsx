@@ -11,7 +11,7 @@ function ArtistCard(){
                         <h4 className="col-8">Nickname</h4>
                         <h3 className="text-end" style={{fontSize:15}}>⭐: 4.75</h3>
                     </div>
-                    <h4 className='small ms-2' style={{maxWidth: 290}}>Spec: rap, viperr, bluz </h4>
+                    <h4 className='small ms-2' style={{maxWidth: 290}}>Spec: rap, viperr, bluz, etc... </h4>
                     <h4 className='small ms-2' style={{maxWidth: 290}}>Описание: Я в шарю в этой теме я тебе мамой клянусь, я его и руки и ноги целовал </h4>
                 </div>
             </div>
