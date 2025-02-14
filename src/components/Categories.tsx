@@ -4,7 +4,7 @@ function Categories(){
             <div className="container-fluid border-top border-bottom mt-5 mb-2">
                 <h1 className="text-center p-3">Категории</h1>
             </div>
-        <div className="container p-5 text-center">
+        <div className="container p-5 text-center mb-5">
             <div className="row row-cols-md-4 justify-content-center align-items-center p-4">
                 <a href="/Bit">
                     <img src='src/assets/BitCategory.jpg' className="img-thumbnail shadow-lg "

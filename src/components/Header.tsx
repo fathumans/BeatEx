@@ -5,7 +5,7 @@ const Header: React.FC = () => {
     const [showModal, setShowModal] = useState(false);
 
     return (
-        <header className="p-4 sticky-top bg-white border-bottom">
+        <header className="p-4 bg-white border-bottom">
             <div className="container-fluid" >
                 <div className="d-flex flex-wrap align-items-start justify-content-start justify-content-lg-start">
                     <a className="navbar-brand my-1" href="/Home">

@@ -4,6 +4,7 @@ import Categories from "../components/Categories";
 import MainCard from "../components/MainCard";
 import Footer from "../components/Footer";
 import JoinNow from "../components/JoinNow";
+import InfoAboutProject from "../components/InfoAboutProject";
 
 
 function Home() {
@@ -13,6 +14,7 @@ function Home() {
             <CategoriesNav />
             <MainCard />
             <Categories />
+            <InfoAboutProject />
             <JoinNow />
             <Footer />
         </div>
