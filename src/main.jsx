@@ -8,6 +8,7 @@ import About from './pages/About.tsx';
 import Bit from './pages/Bit.tsx';
 import Subscription from "./pages/Subscription.tsx";
 import Artist from "./pages/Artist.tsx";
+import Product from "./pages/Product.tsx";
 
 const router = createBrowserRouter([
     {
@@ -34,6 +35,10 @@ const router = createBrowserRouter([
         path: "/artist",
         element: <Artist />,
     },
+    {
+        path: "/product",
+        element: <Product />,
+    }
 ]);
 
 createRoot(document.getElementById('root')).render(

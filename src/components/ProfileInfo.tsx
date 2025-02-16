@@ -63,7 +63,7 @@ function ProfileInfo(){
                     </div>
                 </div>
             </div>
-            <h1 className="mt-5 mb-3">Статистика</h1>
+            <h2 className="mt-5 mb-3">Статистика</h2>
             <div className="row row-cols-auto text-center">
                 <div className="col-5 bg-light rounded-3">
                     <h3>Количество сделок:</h3>

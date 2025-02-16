@@ -3,6 +3,7 @@ import CategoriesNav from "../components/CategoriesNav";
 import Footer from "../components/Footer";
 import ProfileBanner from "../components/ProfileBanner";
 import ProfileInfo from "../components/ProfileInfo";
+import BestWorks from "../components/BestWorks";
 
 function Artist(){
     return (
@@ -11,6 +12,7 @@ function Artist(){
             <CategoriesNav/>
             <ProfileBanner/>
             <ProfileInfo />
+            <BestWorks/>
             <Footer/>
         </>
     )
