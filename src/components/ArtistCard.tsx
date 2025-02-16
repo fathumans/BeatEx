@@ -2,8 +2,8 @@ function ArtistCard(){
     return (
         <div className="col-auto">
             <div className="card border-black">
-                <a className="icon-link" href="/Artist/123">
-                    <img src='src/assets/ArtistBanner.gif' alt='...' className="card-img-top" style={{width: 300, height: 150}}/>
+                <img src='src/assets/ArtistBanner.gif' alt='...' className="card-img-top" style={{width: 300, height: 150}}/>
+                <a className="icon-link" href="/Artist">
                     <img src='src/assets/AritistAvatar.png' alt='...' className="card-img-overlay d-flex align-self-center ms-1 mb-5" style={{width: 64, height: 64, padding: 0, borderRadius: 100}}/>
                 </a>
                 <div className="card-text border-top border-black border-opacity-50">
