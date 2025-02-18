@@ -1,14 +1,14 @@
 import Header from "../components/Header";
 import CategoriesNav from "../components/CategoriesNav";
 import Footer from "../components/Footer";
-import ProductCard from "../components/ProductCard";
+import ProductCardLarge from "../components/ProductCardLarge";
 
 function Product(){
     return (
         <>
             <Header/>
             <CategoriesNav/>
-            <ProductCard/>
+            <ProductCardLarge />
             <Footer/>
         </>
 

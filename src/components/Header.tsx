@@ -15,7 +15,7 @@ const Header: React.FC = () => {
 
                     <ul className="nav flex-fill col-lg-2 me-lg-auto mb-3 justify-content-md-center mb-md-0">
                         <li><a href="/Artist" className="nav-link px-2 text-black">Аккаунт</a></li>
-                        <li><a href="/About" className="nav-link px-2 text-black ">About</a></li>
+                        <li><a href="/Product" className="nav-link px-2 text-black ">Продукт</a></li>
                         <li><a href="/Subscription" className="nav-link px-2 text-black ">Подписка</a></li>
                     </ul>
                     <div className="text text-center ">
