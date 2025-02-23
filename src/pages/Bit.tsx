@@ -9,7 +9,7 @@ function Bit() {
         <>
             <Header/>
             <CategoriesNav/>
-                <div className="card container mt-4 mb-4" style={{padding:0, width: 1440, height: 600}}>
+                <div className="card container mt-4 mb-4 shadow-sm" style={{padding:0, width: 1440, height: 600}}>
                     <img src="src/assets/BitBanner.png" className="card-img img-thumbnail" alt="..."  style={{width: 1440, height: 600, }}/>
                     <div className="card-img-overlay row text-center d-flex align-items-end">
                         <div className="row row-cols-3">

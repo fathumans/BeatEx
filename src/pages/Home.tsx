@@ -5,6 +5,7 @@ import MainCard from "../components/MainCard";
 import Footer from "../components/Footer";
 import JoinNow from "../components/JoinNow";
 import InfoAboutProject from "../components/InfoAboutProject";
+import NextUpdates from "../components/NextUpdates";
 
 
 function Home() {
@@ -15,7 +16,8 @@ function Home() {
             <MainCard />
             <Categories />
             <InfoAboutProject />
-            <JoinNow />
+            <NextUpdates />
+            <JoinNow  />
             <Footer />
         </div>
     )

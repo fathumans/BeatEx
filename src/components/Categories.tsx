@@ -37,7 +37,7 @@ function Categories(){
                          style={{borderRadius: '40px'}} alt='Ремиксы'/>
                 </a>
                 <a href="/TrackCover">
-                    <img src='https://placebear.com/300/300' className="img-thumbnail shadow-lg"
+                    <img src='src/assets/AlbumCover.jpg' className="img-thumbnail shadow-lg"
                          style={{borderRadius: '40px'}} alt='Обложки'/>
                 </a>
             </div>

@@ -10,6 +10,7 @@ import Subscription from "./pages/Subscription.tsx";
 import Artist from "./pages/Artist.tsx";
 import Product from "./pages/Product.tsx";
 
+
 const router = createBrowserRouter([
     {
         path: "",
