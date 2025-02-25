@@ -17,6 +17,7 @@ const Header: React.FC = () => {
                         <li><a href="/Artist" className="nav-link px-2 text-black">Аккаунт</a></li>
                         <li><a href="/Product" className="nav-link px-2 text-black ">Продукт</a></li>
                         <li><a href="/Subscription" className="nav-link px-2 text-black ">Подписка</a></li>
+                        <li><a href="/About" className="nav-link px-2 text-black ">About</a></li>
                     </ul>
                     <div className="text text-center ">
                         <button onClick={() => setShowModal(true)} className="btn btn-outline-dark me-5">Войти</button>

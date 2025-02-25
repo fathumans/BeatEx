@@ -1,8 +1,8 @@
 import 'bootstrap/dist/css/bootstrap.min.css'
 import {StrictMode} from 'react'
 import {createRoot} from 'react-dom/client'
-import App from './App.tsx'
 import {createBrowserRouter, RouterProvider,} from "react-router-dom";
+import App from './App';
 import Home from './pages/Home.tsx';
 import About from './pages/About.tsx';
 import Bit from './pages/Bit.tsx';

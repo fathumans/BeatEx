@@ -1,12 +1,11 @@
 import Header from "./components/Header";
-import Footer from "./components/Footer";
-import MainCard from "./components/MainCard";
 import CategoriesNav from "./components/CategoriesNav";
-import JoinNow from "./components/JoinNow";
 import Categories from "./components/Categories";
+import MainCard from "./components/MainCard";
+import Footer from "./components/Footer";
+import JoinNow from "./components/JoinNow";
 import InfoAboutProject from "./components/InfoAboutProject";
 import NextUpdates from "./components/NextUpdates";
-
 
 
 function App() {
@@ -18,7 +17,7 @@ function App() {
             <Categories />
             <InfoAboutProject />
             <NextUpdates />
-            <JoinNow />
+            <JoinNow  />
             <Footer />
         </div>
     )
