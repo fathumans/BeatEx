@@ -1,24 +1,9 @@
-import Header from "./components/Header";
-import CategoriesNav from "./components/CategoriesNav";
-import Categories from "./components/Categories";
-import MainCard from "./components/MainCard";
-import Footer from "./components/Footer";
-import JoinNow from "./components/JoinNow";
-import InfoAboutProject from "./components/InfoAboutProject";
-import NextUpdates from "./components/NextUpdates";
-
+import Home from './Pages/Home';
 
 function App() {
     return (
         <div>
-            <Header />
-            <CategoriesNav />
-            <MainCard />
-            <Categories />
-            <InfoAboutProject />
-            <NextUpdates />
-            <JoinNow  />
-            <Footer />
+            <Home />
         </div>
     )
 }

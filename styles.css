@@ -27,8 +27,6 @@
     transition: transform 0.8s;
     transform-style: preserve-3d;
 }
-
-
 .card1:hover .card1-inner {
     transform: rotateY(180deg);
 }
