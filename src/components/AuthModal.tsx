@@ -33,8 +33,7 @@ const RegisterForm: React.FC<AuthFormProps> = ({ onSwitchMode }) => {
                 <Form.Control className="shadow-sm" placeholder="Логин" style={{borderRadius: 50}}/>
             </InputGroup>
             <InputGroup className="container-fluid mb-3" style={{width: '75%'}}>
-                <Form.Control className="shadow-sm" placeholder="Псевдоним (отображаемое имя)"
-                              style={{borderRadius: 50}}/>
+                <Form.Control className="shadow-sm" placeholder="Псевдоним (отображаемое имя)" style={{borderRadius: 50}}/>
             </InputGroup>
             <InputGroup className="container-fluid mb-3" style={{width: '75%'}}>
                 <Form.Control className="shadow-sm" type="email" placeholder="e-mail" style={{borderRadius: 50}}/>
