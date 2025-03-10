@@ -6,7 +6,7 @@ function Categories(){
             </div>
         <div className="container p-5 text-center mb-5">
             <div className="row row-cols-md-4 justify-content-center align-items-center p-4">
-                <a className="icon-link" href="/Bit">
+                <a className="icon-link" href="/Beat">
                     <div className="card1 border-0">
                         <div className="card1-inner">
                             <div className="card1-front">

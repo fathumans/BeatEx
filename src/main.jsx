@@ -5,7 +5,7 @@ import {createBrowserRouter, RouterProvider,} from "react-router-dom";
 import App from './App';
 import Home from './pages/Home.tsx';
 import About from './pages/About.tsx';
-import Bit from './pages/Bit.tsx';
+import Beat from './pages/Beat.tsx';
 import Subscription from "./pages/Subscription.tsx";
 import Artist from "./pages/Artist.tsx";
 import Product from "./pages/Product.tsx";
@@ -17,27 +17,27 @@ const router = createBrowserRouter([
         element: <App />,
     },
     {
-        path: "/home",
+        path: "/Home",
         element: <Home />,
     },
     {
-        path: "/bit",
-        element: <Bit />,
+        path: "/Beat",
+        element: <Beat />,
     },
     {
         path: "/about",
         element: <About />
     },
     {
-        path: "/subscription",
+        path: "/Subscription",
         element: <Subscription />,
     },
     {
-        path: "/artist",
+        path: "/Artist",
         element: <Artist />,
     },
     {
-        path: "/product",
+        path: "/Product",
         element: <Product />,
     }
 ]);

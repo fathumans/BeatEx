@@ -74,7 +74,7 @@ const AuthModal: React.FC<{
     return (
         <Modal show={showModal} onHide={() => setShowModal(false)}>
             <Modal.Header closeButton>
-                <Modal.Title><img src="src/assets/Bit.ex.png" alt="Bit.ex" width="100" height="24"/></Modal.Title>
+                <Modal.Title><img src="src/assets/Bit.ex.png" alt="Beat.ex" width="100" height="24"/></Modal.Title>
             </Modal.Header>
             {isRegisterMode ? (
                 <RegisterForm onSwitchMode={switchToLogin} />

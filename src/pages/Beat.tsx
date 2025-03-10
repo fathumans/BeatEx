@@ -4,7 +4,7 @@ import CategoriesNav from "../components/CategoriesNav";
 import ArtistCard from "../components/ArtistCard";
 
 
-function Bit() {
+function Beat() {
     return (
         <>
             <Header/>
@@ -51,4 +51,4 @@ function Bit() {
     )
 }
 
-export default Bit;
+export default Beat;
