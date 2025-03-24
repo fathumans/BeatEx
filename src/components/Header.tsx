@@ -10,7 +10,7 @@ const Header: React.FC = () => {
                 <div className="d-flex flex-wrap align-items-start justify-content-start justify-content-lg-start">
 
                     <a className="navbar-brand my-1" href="/Home" >
-                        <img src="src/assets/Bit.ex.png" alt="Beat.ex" width="100" height="24"/>
+                        <img src="src/assets/BeatEx.png" alt="Beat.ex" width="100" height="24"/>
                     </a>
 
                     <ul className="nav flex-fill col-lg-2 me-lg-auto mb-3 justify-content-md-center mb-md-0">

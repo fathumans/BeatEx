@@ -9,6 +9,11 @@ function ProductCardLarge(){
                     <div className="card" style={{width:350, height:400}}>
                         <div className="card-img">
                             <img src="src/assets/ArtistBanner.gif" alt='...' height='250' className="card-img"/>
+                            <div className="card-img-overlay d-flex align-self-center" style={{padding: 5}}>
+                                <a className="icon-link" href="/Artist">
+                                    <img src="src/assets/AritistAvatar.png" alt='avatar' style={{width: 96, height: 96, padding: 0, borderRadius:'100%'}} />
+                                </a>
+                            </div>
                         </div>
                         <div className="card-text">
                             <h3 className="ms-2">nickname of creator</h3>

@@ -1,7 +1,7 @@
 function MainCard(){
     return (
         <div className="card container mt-4 mb-4 shadow-lg" style={{padding:0, width: 1440, height: 600}}>
-            <img src="src/assets/bef2931e-f327-4cc1-8ddc-ac98410710b4.png" className="card-img img-thumbnail" alt="..."  style={{width: 1440, height: 600, }}/>
+            <img src="src/assets/timebanner.png" className="card-img img-thumbnail" alt="..."  style={{width: 1440, height: 600, }}/>
             <div className="card-img-overlay row text-center d-flex align-items-end">
             <div className="row row-cols-auto">
                 <div className="col-3 d-flex align-items-center justify-content-center">

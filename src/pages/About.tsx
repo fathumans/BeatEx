@@ -1,6 +1,8 @@
+import HeaderLogged from "../components/HeaderLogged";
 function About() {
     return (
         <>
+            <HeaderLogged />
             <link rel="stylesheet" href="../../styles.css"/>
             <div className="container">
                 <div className="row row-cols-md-4 justify-content-center align-items-center p-4">
