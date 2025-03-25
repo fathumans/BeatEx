@@ -43,7 +43,7 @@ function ProfileInfo(){
                                 <h3> Портфолио </h3>
                             </div>
                             <div className="col-auto">
-                                <button className='btn dropdown me-4'> Показать все </button>
+                                <button className='btn dropdown me-5 border-0'> Показать все ~ </button>
                             </div>
                         </div>
                         <div className="row row-cols-auto">

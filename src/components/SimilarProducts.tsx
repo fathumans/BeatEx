@@ -4,10 +4,10 @@ function SimilarProducts(){
         <div className="container mt-5">
             <div className="row">
                 <div className="col-10">
-                    <h2>Похожие продукты</h2>
+                    <h2 className="ms-2" >Похожиe</h2>
                 </div>
-                <div className="col-2">
-                    <text> Показать больше </text>
+                <div className="col-auto">
+                    <button className='btn dropdown ms-4 border-0'> Показать все ~ </button>
                 </div>
 
                 <div className="container mt-3">

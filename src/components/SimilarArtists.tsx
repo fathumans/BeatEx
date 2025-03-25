@@ -4,10 +4,10 @@ function SimilarArtists(){
         <div className="container mt-5">
             <div className="row">
                 <div className="col-10">
-                    <h2>Похожие авторы</h2>
+                    <h2 className="ms-2">Похожие авторы</h2>
                 </div>
                 <div className="col-2">
-                    <text> Показать больше </text>
+                    <button className='btn ms-3 border-0'> Показать больше </button>
                 </div>
 
                 <div className="container mt-3">

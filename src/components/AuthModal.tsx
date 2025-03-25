@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Button, Modal, Form, InputGroup } from 'react-bootstrap';
+import  { useState } from 'react';
+import {Button, Modal, Form, InputGroup} from 'react-bootstrap';
 
 interface AuthFormProps {
     onSwitchMode: () => void;
