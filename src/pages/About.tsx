@@ -1,5 +1,6 @@
 import HeaderLogged from "../components/HeaderLogged";
 import ProfileEdit from "../components/ProfileEdit";
+import InfiniteScroll from "../components/InfiniteScroll";
 
 function About() {
     return (
@@ -30,7 +31,7 @@ function About() {
 
             <ProfileEdit />
             <button className="btn btn-outline-dark me-5"> +++ </button>
-
+            <InfiniteScroll />
         </>
     )
 }

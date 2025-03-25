@@ -10,7 +10,7 @@ function InfoAboutProject() {
                             <div className="row">
                                 <div className="col-8">
                                     <div className="row card-text mb-5">
-                                        <h1 className="text-start" style={{fontSize:82}}>Beat.ex</h1>
+                                        <h1 className="text-start" style={{fontSize:82}}>BeatEx</h1>
                                     </div>
                                     <div className="card-text col-9">
                                         <p style={{fontSize:32}}>

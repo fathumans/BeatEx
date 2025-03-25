@@ -1,4 +1,7 @@
 import PortfolioCard from "./PortfolioCard";
+import ArtistCard from "./ArtistCard";
+
+
 function SimilarArtists(){
     return(
         <div className="container mt-5">
@@ -13,13 +16,16 @@ function SimilarArtists(){
                 <div className="container mt-3">
                     <div className="row">
                         <div className="col">
-                            <PortfolioCard />
+                            <ArtistCard/>
                         </div>
                         <div className="col">
-                            <PortfolioCard />
+                            <ArtistCard/>
                         </div>
                         <div className="col">
-                            <PortfolioCard />
+                            <ArtistCard/>
+                        </div>
+                        <div className="col">
+                            <ArtistCard/>
                         </div>
                     </div>
 

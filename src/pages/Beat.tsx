@@ -1,6 +1,7 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import CategoriesNav from "../components/CategoriesNav";
+import InfiniteScroll from "../components/InfiniteScroll";
 import ArtistCard from "../components/ArtistCard";
 
 
@@ -38,12 +39,7 @@ function Beat() {
                         </button>
                     </li>
                 </h4>
-                <div className="row">
-                    <ArtistCard/>
-                    <ArtistCard/>
-                    <ArtistCard/>
-                    <ArtistCard/>
-                </div>
+                <InfiniteScroll />
 
             </div>
             <Footer/>

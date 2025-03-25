@@ -17,7 +17,7 @@ function Home() {
             <Categories />
             <InfoAboutProject />
             <NextUpdates />
-            <JoinNow  />
+            <JoinNow />
             <Footer />
         </div>
     )
