@@ -4,11 +4,9 @@ import ArtistCard from "./ArtistCard";
 const InfiniteScroll = () => {
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(false);
-    const maxItems = 5;
-
-    // Функция для генерации новых элементов
+// Функция для генерации новых элементов
     const generateNewItems = () => {
-        const newItems = Array({ length: 1 }, (index) => {
+        const newItems = Array({ length: 1 }, (index: number) => {
             return items.length + index + 1;
         });
         setItems((prevItems) => [...prevItems, ...newItems]);
