@@ -9,6 +9,7 @@ import Beat from './pages/Beat.tsx';
 import Subscription from "./pages/Subscription.tsx";
 import Artist from "./pages/Artist.tsx";
 import Product from "./pages/Product.tsx";
+import Join from "./pages/Join.tsx";
 
 
 const router = createBrowserRouter([
@@ -19,6 +20,10 @@ const router = createBrowserRouter([
     {
         path: "/Home",
         element: <Home />,
+    },
+    {
+        path: "/Join",
+        element: <Join />,
     },
     {
         path: "/Beat",

@@ -1,9 +1,4 @@
-import { useState } from 'react';
-import AuthModal from './AuthModal';
-
-const Header: React.FC = () => {
-    const [showModal, setShowModal] = useState(false);
-
+function Header(){
     return (
         <header className="p-4 bg-white border-bottom sticky-top">
             <div className="container-fluid" >
@@ -20,8 +15,7 @@ const Header: React.FC = () => {
                         <li><a href="/about" className="nav-link px-2 text-black ">About</a></li>
                     </ul>
                     <div className="text text-center">
-                        <button onClick={() => setShowModal(true)} className="btn btn-outline-dark me-5">Войти</button>
-                        <AuthModal showModal={showModal} setShowModal={setShowModal} />
+                        <a href="/Join" className="btn btn-outline-dark me-5">Войти</a>
                     </div>
                 </div>
             </div>
