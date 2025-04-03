@@ -1,6 +1,6 @@
 function Header(){
     return (
-        <header className="p-4 bg-white border-bottom sticky-top">
+        <header className="header p-4 sticky-top">
             <div className="container-fluid" >
                 <div className="d-flex flex-wrap align-items-start justify-content-start justify-content-lg-start">
 

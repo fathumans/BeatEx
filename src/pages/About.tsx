@@ -6,6 +6,9 @@ function About() {
     return (
         <>
             <HeaderLogged/>
+            <aside className="sidebar">
+                1313213
+            </aside>
             <link rel="stylesheet" href="../../styles.css"/>
             <div className="container">
                 <div className="row row-cols-md-4 justify-content-center align-items-center p-4">

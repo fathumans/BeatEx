@@ -1,6 +1,6 @@
 function CategoriesNav() {
     return (
-        <div className="container-fluid bg-white border-bottom border-opacity-75">
+        <div className="nav1 container-fluid border-bottom">
             <div className="nav nav-underline justify-content-center">
                 <li><a href="/beat" className="nav-link px-4 text-black ">Биты</a></li>
                 <li><a href="..." className="nav-link px-4 text-black ">Мелодии</a></li>
