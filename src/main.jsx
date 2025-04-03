@@ -3,13 +3,13 @@ import {StrictMode} from 'react'
 import {createRoot} from 'react-dom/client'
 import {createBrowserRouter, RouterProvider,} from "react-router-dom";
 import App from './App';
-import Home from './pages/Home.tsx';
-import About from './pages/About.tsx';
-import Beat from './pages/Beat.tsx';
-import Subscription from "./pages/Subscription.tsx";
-import Artist from "./pages/Artist.tsx";
-import Product from "./pages/Product.tsx";
-import Join from "./pages/Join.tsx";
+import Home from './pages/home.tsx';
+import About from './pages/about.tsx';
+import Beat from './pages/beat.tsx';
+import Subscription from "./pages/subscription.tsx";
+import Artist from "./pages/artist.tsx";
+import Product from "./pages/product.tsx";
+import Join from "./pages/join.tsx";
 
 
 const router = createBrowserRouter([
@@ -18,15 +18,15 @@ const router = createBrowserRouter([
         element: <App />,
     },
     {
-        path: "/Home",
+        path: "/home",
         element: <Home />,
     },
     {
-        path: "/Join",
+        path: "/join",
         element: <Join />,
     },
     {
-        path: "/Beat",
+        path: "/beat",
         element: <Beat />,
     },
     {
@@ -34,15 +34,15 @@ const router = createBrowserRouter([
         element: <About />
     },
     {
-        path: "/Subscription",
+        path: "/subscription",
         element: <Subscription />,
     },
     {
-        path: "/Artist",
+        path: "/artist",
         element: <Artist />,
     },
     {
-        path: "/Product",
+        path: "/product",
         element: <Product />,
     }
 ]);
