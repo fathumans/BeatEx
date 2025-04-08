@@ -11,4 +11,7 @@
 5. hover effect on category cards
 6. another categories pages
 
+
+ANIMATIONS ;-;
+
 back-end:
