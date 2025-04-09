@@ -28,7 +28,7 @@ const Login = () => {
                             </label>
                         </div>
                         <div className="row-cols-auto">
-                            <button className="btn nav1" type="submit">
+                            <button className="btn btn-lg btnhover nav1" type="submit">
                                 Войти
                             </button>
                         </div>
@@ -61,7 +61,7 @@ const Login = () => {
                                 </label>
                             </div>
                             <div className="row-cols-auto">
-                                <button className="btn nav1" type="submit">
+                                <button className="btn btn-lg btnhover nav1" type="submit">
                                     Зарегистрироваться
                                 </button>
                             </div>

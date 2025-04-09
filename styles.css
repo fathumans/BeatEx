@@ -5,8 +5,8 @@
 .nav1{
     background-color: rgba(255, 127, 80, 0.78);
 }
-.nav1:hover{
-    background-color: rgba(207, 102, 65, 0.78);
+.btnhover:hover{
+    background-color: rgba(177, 47, 11, 0.78);
 }
 .card1 {
     width: 300px;
