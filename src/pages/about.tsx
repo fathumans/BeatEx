@@ -9,6 +9,7 @@ function About() {
             <aside className="sidebar">
                 1313213
             </aside>
+            <ProfileEdit />
             <link rel="stylesheet" href="../../styles.css"/>
             <div className="container">
                 <div className="row row-cols-md-4 justify-content-center align-items-center p-4">
