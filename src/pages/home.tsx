@@ -6,11 +6,13 @@ import Footer from "../components/Footer";
 import JoinNow from "../components/JoinNow";
 import InfoAboutProject from "../components/InfoAboutProject";
 import NextUpdates from "../components/NextUpdates";
+import ThemeSelector from "../components/ThemeSelector";
 
 
 function Home() {
     return (
         <div>
+            <ThemeSelector />
             <Header />
             <CategoriesNav />
             <MainCard />

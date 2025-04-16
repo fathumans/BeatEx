@@ -1,4 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+/* Default Light Theme */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #2e2d2d;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --bg-color: #2e2d2d;
+    --text-color: #ffffff;
+}
+/* Apply Theme Variables */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+
 .header{
     background-color: #fa7f53;
 }
