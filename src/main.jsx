@@ -1,7 +1,7 @@
 import 'bootstrap/dist/css/bootstrap.min.css'
 import {StrictMode} from 'react'
 import {createRoot} from 'react-dom/client'
-import {createBrowserRouter, RouterProvider,} from "react-router-dom";
+import {createBrowserRouter, RouterProvider} from "react-router-dom";
 import App from './App';
 import Home from './pages/home.tsx';
 import About from './pages/about.tsx';
@@ -10,6 +10,7 @@ import Subscription from "./pages/subscription.tsx";
 import Artist from "./pages/artist.tsx";
 import Product from "./pages/product.tsx";
 import Join from "./pages/join.tsx";
+import ThemeSelector from "./components/ThemeSelector.tsx";
 
 
 const router = createBrowserRouter([

@@ -1,6 +1,7 @@
 import HeaderLogged from "../components/HeaderLogged";
 import {useState} from "react";
 import {Modal} from "react-bootstrap";
+import ThemeSelector from "../components/ThemeSelector";
 
 function About() {
     const [modalShow, setModalShow] = useState(false);
@@ -8,7 +9,7 @@ function About() {
     return (
         <>
             <HeaderLogged/>
-
+            <ThemeSelector />
             <div className="container">
                 <div className="row row-cols-md-4 justify-content-center align-items-center p-4">
                     <a href="/Text">

@@ -7,6 +7,7 @@ import JoinNow from "../components/JoinNow";
 import InfoAboutProject from "../components/InfoAboutProject";
 import NextUpdates from "../components/NextUpdates";
 import ThemeSelector from "../components/ThemeSelector";
+import TopCard from "../components/TopCard";
 
 
 function Home() {
@@ -16,6 +17,7 @@ function Home() {
             <Header />
             <CategoriesNav />
             <MainCard />
+            <TopCard/>
             <Categories />
             <InfoAboutProject />
             <NextUpdates />

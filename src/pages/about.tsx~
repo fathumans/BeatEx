@@ -63,7 +63,7 @@ function MyModal(props) {
                             <textarea className="form-control" id="profileDescription"></textarea>
                         </div>
                     </div>
-                    <input type="img" />
+                    <input type="img" className="form-control" id="profileImage"/>
                     <div className="col-4">
 
                     </div>

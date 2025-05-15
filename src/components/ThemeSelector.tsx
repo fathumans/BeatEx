@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 interface Theme {
     name: string;
@@ -10,25 +11,27 @@ const themes: Theme[] = [
     { name: 'Dark', value: 'dark' },
 ];
 
-const ThemeSwitcher: React.FC = () => {
+const ThemeSwitcher = () => {
+    const [searchParams, setSearchParams] = useSearchParams();
     const [theme, setTheme] = useState<string>('light');
 
-    // Load the saved theme from localStorage
+    // Load the theme from the query parameter on page load
     useEffect(() => {
-        const savedTheme = localStorage.getItem('selectedTheme');
-        if (savedTheme) {
-            setTheme(savedTheme);
-        } else {
-            setTheme('light'); // Default theme
-        }
-    }, []);
+        const savedTheme = searchParams.get('theme') || 'light'; // Default to 'light'
+        setTheme(savedTheme);
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    }, [searchParams]);
 
-    // Set the theme and save it to localStorage
+    // Update the theme and query parameter
     const handleThemeChange = (selectedTheme: string) => {
         setTheme(selectedTheme);
         document.documentElement.setAttribute('data-theme', selectedTheme);
-        localStorage.setItem('selectedTheme', selectedTheme);
+
+        // Update the query parameter
+        searchParams.set('theme', selectedTheme);
+        setSearchParams(searchParams);
     };
+
 
     return (
         <div className="dropdown position-fixed bottom-0 end-0 m-3">
@@ -48,7 +51,6 @@ const ThemeSwitcher: React.FC = () => {
                     <li key={t.value}>
                         <a
                             className="dropdown-item"
-                            href="#"
                             onClick={(e) => {
                                 e.preventDefault();
                                 handleThemeChange(t.value);

@@ -1,7 +1,6 @@
 function MainCard(){
     return (
-
-            <div className="card container mt-4 mb-4 border-0 bg-transparent">
+            <div className="card container mt-4 mb-4 border-0 bg-transparent" >
                 <img src="src/assets/timebanner.png" className="img-fluid rounded-5" alt="..."/>
                 <div className="card-img-overlay row text-center d-flex align-items-end">
                     <div className="row row-cols-auto">
