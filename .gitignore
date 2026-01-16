@@ -23,4 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
+<<<<<<< HEAD
 node_modules/
+=======
+node_modules/
+>>>>>>> ccfe5820b3fec6e4c830e1f825f512d2d9089828
