@@ -1,6 +1,5 @@
 # Beatex
 ## web-site
-01.06 release
 
 
 # Front:
@@ -11,7 +10,5 @@
 5. hover effect on category cards
 6. another categories pages
 
-
-ANIMATIONS ;-;
 
 back-end:
