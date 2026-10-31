@@ -10,6 +10,7 @@ import Subscription from "./pages/subscription.tsx";
 import Artist from "./pages/artist.tsx";
 import Product from "./pages/product.tsx";
 import Join from "./pages/join.tsx";
+import PasswordReset from "./pages/password-reset.tsx";
 import ThemeSelector from "./components/ThemeSelector.tsx";
 
 
@@ -25,6 +26,10 @@ const router = createBrowserRouter([
     {
         path: "/join",
         element: <Join />,
+    },
+    {
+        path: "/password-reset",
+        element: <PasswordReset />,
     },
     {
         path: "/beat",

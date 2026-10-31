@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "npm --prefix backend run dev",
+    "server:start": "npm --prefix backend start",
+    "db:init": "npm --prefix backend run db:init"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",

@@ -1,51 +1,86 @@
-function HeaderLogged() {
-    return (
-        <header className="p-4 bg-white border-bottom sticky-top">
-            <div className="container-fluid row" >
-                <div className="d-flex flex-wrap align-items-start justify-content-start justify-content-lg-start">
+import { useState, useEffect } from "react";
+import { authService, User } from "../services/authService";
 
-                    <a className="navbar-brand my-1" href="/Home" >
-                        <img src="src/assets/BeatEx.png" alt="Beat.ex" width="100" height="24"/>
+function HeaderLogged() {
+    const [user, setUser] = useState<User | null>(null);
+
+    useEffect(() => {
+        const cachedUser = authService.getUser();
+        if (cachedUser) {
+            setUser(cachedUser);
+        }
+
+        if (authService.isAuthenticated()) {
+            authService.getMe().then((freshUser) => {
+                if (freshUser) {
+                    setUser(freshUser);
+                }
+            });
+        }
+    }, []);
+
+    const handleLogout = async () => {
+        await authService.logout();
+        window.location.href = "/join";
+    };
+
+    return (
+        <header className="p-3 bg-white border-bottom sticky-top">
+            <div className="container-fluid">
+                <div className="d-flex flex-wrap align-items-center justify-content-between">
+                    <a className="navbar-brand my-1" href="/home">
+                        <img src="/src/assets/BeatEx.png" alt="Beat.ex" width="100" height="24" />
                     </a>
 
-                    <ul className="nav flex-fill col-lg-2 me-lg-auto ms-5 justify-content-md-center">
-                        <li><a href="/Artist" className="nav-link px-2 text-black">Аккаунт</a></li>
-                        <li><a href="/Product" className="nav-link px-2 text-black ">Продукт</a></li>
-                        <li><a href="/Subscription" className="nav-link px-2 text-black ">Подписка</a></li>
-                        <li><a href="/about" className="nav-link px-2 text-black ">About</a></li>
+                    <ul className="nav col-auto mb-2 justify-content-center mb-md-0">
+                        <li><a href="/artist" className="nav-link px-3 text-black">Аккаунт</a></li>
+                        <li><a href="/product" className="nav-link px-3 text-black">Продукт</a></li>
+                        <li><a href="/subscription" className="nav-link px-3 text-black">Подписка</a></li>
+                        <li><a href="/about" className="nav-link px-3 text-black">About</a></li>
                     </ul>
 
-                    <div className="col-auto bg-gray me-2 mt-2">
-                        <button className="bg-gray border-0 rounded-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor"
+                    <div className="d-flex align-items-center gap-3">
+                        <button className="btn btn-light rounded-circle p-2" title="Уведомления">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                                  className="bi bi-app-indicator" viewBox="0 0 16 16">
                                 <path d="M5.5 2A3.5 3.5 0 0 0 2 5.5v5A3.5 3.5 0 0 0 5.5 14h5a3.5 3.5 0 0 0 3.5-3.5V8a.5.5 0 0 1 1 0v2.5a4.5 4.5 0 0 1-4.5 4.5h-5A4.5 4.5 0 0 1 1 10.5v-5A4.5 4.5 0 0 1 5.5 1H8a.5.5 0 0 1 0 1z"/>
                                 <path d="M16 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
                             </svg>
                         </button>
-                    </div>
-                    <div className="col-1">
-                        <div className="card">
-                            <div className="row">
-                                <div className="col-4">
-                                    <a className="icon-link" href="/Artist">
-                                        <img src="src/assets/AritistAvatar.png" alt='avatar' className="card-img mt-1 ms-1" style={{width: 42, height: 42, padding: 0, borderRadius:'100%'}} />
-                                    </a>
-                                </div>
 
-                                <div className="col-8">
-                                    <div className="card-text">
-                                        <text className="fw-bold"> ~Username</text>
-                                        <text> ~Balance</text>
-                                    </div>
+                        <div className="card px-3 py-1 border-0 shadow-sm rounded-4">
+                            <div className="d-flex align-items-center gap-2">
+                                <a href="/artist">
+                                    <img
+                                        src={user?.avatarUrl || "/src/assets/AritistAvatar.png"}
+                                        alt="avatar"
+                                        className="rounded-circle border"
+                                        style={{ width: 36, height: 36, objectFit: "cover" }}
+                                    />
+                                </a>
+                                <div className="d-flex flex-column text-start">
+                                    <span className="fw-bold small">{user ? (user.displayName || user.username) : "Гость"}</span>
+                                    <span className="text-success small fw-semibold">
+                                        ${user ? Number(user.balance || 0).toFixed(2) : "0.00"}
+                                    </span>
                                 </div>
                             </div>
                         </div>
+
+                        {user ? (
+                            <button onClick={handleLogout} className="btn btn-sm btn-outline-danger">
+                                Выйти
+                            </button>
+                        ) : (
+                            <a href="/join" className="btn btn-sm btn-dark">
+                                Войти
+                            </a>
+                        )}
                     </div>
                 </div>
             </div>
         </header>
-    )
+    );
 }
 
-export default HeaderLogged
+export default HeaderLogged;
