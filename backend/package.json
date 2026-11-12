@@ -1,7 +1,7 @@
 {
   "name": "beatex-backend",
   "version": "1.0.0",
-  "description": "BeatEx Backend API with MySQL and JWT Authentication",
+  "description": "BeatEx Backend API with PostgreSQL and JWT Authentication",
   "main": "src/index.js",
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
   "keywords": [
     "beatex",
     "backend",
-    "mysql",
+    "postgresql",
     "jwt",
     "auth"
   ],
@@ -27,7 +27,7 @@
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
-    "mysql2": "^3.12.0"
+    "pg": "^8.16.3"
   },
   "devDependencies": {
     "nodemon": "^3.1.9"

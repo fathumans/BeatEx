@@ -1,6 +1,11 @@
 import app from './app.js';
 import { testConnection } from './config/db.js';
 import pool from './config/db.js';
+import { initializeSchema } from './db/schemaManager.js';
+
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  throw new Error('JWT_SECRET must be set in production.');
+}
 
 let PORT = Number(process.env.PORT) || 5001;
 
@@ -9,12 +14,13 @@ async function startServer(targetPort = PORT) {
   console.log('🚀 Starting BeatEx Backend Server...');
   console.log('='.repeat(50));
 
-  // Test MySQL connection
+  // Test PostgreSQL connection
   const isDbReady = await testConnection();
   if (!isDbReady) {
-    console.warn('⚠️  Warning: MySQL database is not reachable yet.');
-    console.warn('    Ensure MySQL server is running and run "npm run db:init".');
+    throw new Error('PostgreSQL is unreachable; backend will not start without its database.');
   }
+  await initializeSchema();
+  console.log('[DB] Schema is ready.');
 
   const server = app.listen(targetPort);
 

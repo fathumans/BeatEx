@@ -19,7 +19,14 @@ export const authenticateToken = async (req, res, next) => {
       });
     }
 
-    const secret = process.env.JWT_SECRET || 'super_secret_beatex_jwt_key_change_in_production_123456';
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      console.error('[AuthMiddleware] JWT_SECRET is not configured.');
+      return res.status(500).json({
+        success: false,
+        message: 'Сервис авторизации временно недоступен.'
+      });
+    }
     let decoded;
 
     try {

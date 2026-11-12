@@ -1,6 +1,6 @@
 # 🎵 BeatEx Backend API
 
-Серверная часть для музыкальной платформы **BeatEx** с полноценной аутентификацией и базой данных **MySQL**.
+Серверная часть для музыкальной платформы **BeatEx** с аутентификацией и базой данных **PostgreSQL**.
 
 ---
 
@@ -8,7 +8,7 @@
 
 - **Среда выполнения:** Node.js (ES Modules)
 - **Фреймворк:** Express.js
-- **База данных:** MySQL 8.x (`mysql2` пул соединений с поддержкой Promises и Prepared Statements)
+- **База данных:** PostgreSQL (`pg` connection pool и параметризованные запросы)
 - **Безопасность:**
   - Пароли: `bcryptjs` (хеширование с солью)
   - Авторизация: `jsonwebtoken` (JWT Bearer tokens)
@@ -30,7 +30,7 @@ backend/
     ├── app.js            # Настройка Express, CORS, Helmet, Rate Limiter
     ├── index.js          # Точка входа, запуск HTTP-сервера
     ├── config/
-    │   └── db.js         # Пул соединений MySQL2
+    │   └── db.js         # Пул соединений PostgreSQL
     ├── controllers/
     │   ├── authController.js  # Регистрация, вход, me, logout, сброс пароля
     │   └── userController.js  # Профиль пользователя, список артистов
@@ -39,7 +39,7 @@ backend/
     │   ├── validationMiddleware.js # Валидация входных данных
     │   └── errorHandler.js        # Централизованная обработка ошибок
     ├── models/
-    │   └── userModel.js      # Запросы к MySQL (CRUD для пользователей)
+    │   └── userModel.js      # Запросы к PostgreSQL (CRUD для пользователей)
     ├── routes/
     │   ├── authRoutes.js     # Маршруты /api/auth/*
     │   └── userRoutes.js     # Маршруты /api/users/*
@@ -59,25 +59,26 @@ cd backend
 npm install
 ```
 
-### 2. Настройка подключения к MySQL (.env)
+### 2. Настройка подключения к PostgreSQL (.env)
 Скопируйте файл конфигурации:
 ```bash
 cp .env.example .env
 ```
-Откройте файл `.env` и настройте параметры вашей MySQL базы данных:
+Откройте файл `.env` и настройте параметры вашей PostgreSQL базы данных:
 ```env
 PORT=5001
 NODE_ENV=development
 
-# Настройки MySQL
+# Настройки PostgreSQL
 DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=ваш_пароль_mysql
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=ваш_пароль_postgresql
 DB_NAME=beatex_db
+DB_SSL_CA=
 
 # Секрет для генерации JWT токенов
-JWT_SECRET=super_secret_beatex_jwt_key_change_in_production_123456
+JWT_SECRET=replace-with-a-long-random-secret
 JWT_EXPIRES_IN=7d
 
 # URL клиентского приложения (Vite)
@@ -85,15 +86,12 @@ CLIENT_URL=http://localhost:5173
 ```
 
 ### 3. Автоматическая инициализация базы данных
-Скрипт автоматически создаст базу данных `beatex_db`, все таблицы, индексы и тестового пользователя-продюсера:
+Создайте локальную базу `beatex_db` средствами PostgreSQL, затем скрипт создаст таблицы и индексы. Тестовая учётная запись не создаётся:
 ```bash
 npm run db:init
 ```
 
-Тестовый аккаунт, созданный по умолчанию:
-- **Email:** `producer@beatex.com`
-- **Username:** `demo_producer`
-- **Пароль:** `password123`
+Для managed PostgreSQL укажите подключение к уже созданной базе. `DB_SSL_CA` включает проверяемое TLS-соединение и принимает CA certificate.
 
 ### 4. Запуск сервера разработки
 ```bash
@@ -108,7 +106,7 @@ npm run dev
 ### 1. Аутентификация (`/api/auth`)
 
 #### 📝 Регистрация (`POST /api/auth/register`)
-Создает нового пользователя в MySQL. Поддерживает роли `user` и `artist`.
+Создает нового пользователя в PostgreSQL. Поддерживает роли `user` и `artist`.
 ```json
 // Запрос:
 POST /api/auth/register

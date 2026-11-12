@@ -21,6 +21,14 @@ export interface AuthResponse {
 
 const TOKEN_KEY = 'beatex_auth_token';
 const USER_KEY = 'beatex_user_data';
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
+const apiUrl = (path: string) => {
+  if (import.meta.env.PROD && !API_BASE_URL) {
+    throw new Error('VITE_API_URL is missing from the production build.');
+  }
+  return `${API_BASE_URL}${path}`;
+};
 
 export const authService = {
   getToken(): string | null {
@@ -52,7 +60,7 @@ export const authService = {
   },
 
   async register(data: { username: string; email: string; password: string; role?: string }): Promise<AuthResponse> {
-    const response = await fetch('/api/auth/register', {
+    const response = await fetch(apiUrl('/api/auth/register'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
@@ -66,7 +74,7 @@ export const authService = {
   },
 
   async login(data: { identifier: string; password: string }): Promise<AuthResponse> {
-    const response = await fetch('/api/auth/login', {
+    const response = await fetch(apiUrl('/api/auth/login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
@@ -84,7 +92,7 @@ export const authService = {
     if (!token) return null;
 
     try {
-      const response = await fetch('/api/auth/me', {
+      const response = await fetch(apiUrl('/api/auth/me'), {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -112,7 +120,7 @@ export const authService = {
     try {
       const token = this.getToken();
       if (token) {
-        await fetch('/api/auth/logout', {
+        await fetch(apiUrl('/api/auth/logout'), {
           method: 'POST',
           headers: { 'Authorization': `Bearer ${token}` }
         }).catch(() => {});
@@ -122,8 +130,8 @@ export const authService = {
     }
   },
 
-  async forgotPassword(email: string): Promise<{ success: boolean; message: string; debugResetToken?: string }> {
-    const response = await fetch('/api/auth/forgot-password', {
+  async forgotPassword(email: string): Promise<{ success: boolean; message: string }> {
+    const response = await fetch(apiUrl('/api/auth/forgot-password'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email })
@@ -132,7 +140,7 @@ export const authService = {
   },
 
   async resetPassword(token: string, newPassword: string): Promise<{ success: boolean; message: string }> {
-    const response = await fetch('/api/auth/reset-password', {
+    const response = await fetch(apiUrl('/api/auth/reset-password'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token, newPassword })

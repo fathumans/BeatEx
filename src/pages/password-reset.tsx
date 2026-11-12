@@ -17,7 +17,6 @@ function PasswordReset() {
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
-    const [debugToken, setDebugToken] = useState("");
 
     useEffect(() => {
         if (tokenFromUrl) {
@@ -41,9 +40,6 @@ function PasswordReset() {
             const res = await authService.forgotPassword(email.trim());
             if (res.success) {
                 setMessage(res.message || "Инструкции отправлены на ваш email.");
-                if (res.debugResetToken) {
-                    setDebugToken(res.debugResetToken);
-                }
             } else {
                 setError(res.message || "Ошибка при отправке запроса.");
             }
@@ -121,23 +117,6 @@ function PasswordReset() {
                                 </div>
                             )}
 
-                            {debugToken && (
-                                <div className="alert alert-info">
-                                    <small className="d-block fw-bold">Режим разработки (Debug):</small>
-                                    <small className="text-break">
-                                        Токен: <code>{debugToken}</code>
-                                    </small>
-                                    <div className="mt-2">
-                                        <button
-                                            type="button"
-                                            className="btn btn-sm btn-outline-primary"
-                                            onClick={() => setToken(debugToken)}
-                                        >
-                                            Применить токен для ввода пароля
-                                        </button>
-                                    </div>
-                                </div>
-                            )}
 
                             {!token ? (
                                 <form onSubmit={handleRequestReset}>

@@ -1,4 +1,3 @@
-import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { UserModel } from '../models/userModel.js';
@@ -10,7 +9,10 @@ const generateToken = (user) => {
     email: user.email,
     role: user.role
   };
-  const secret = process.env.JWT_SECRET || 'super_secret_beatex_jwt_key_change_in_production_123456';
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('JWT_SECRET must be configured before generating authentication tokens.');
+  }
   const expiresIn = process.env.JWT_EXPIRES_IN || '7d';
 
   return jwt.sign(payload, secret, { expiresIn });
@@ -150,29 +152,9 @@ export const logout = async (req, res) => {
 
 export const forgotPassword = async (req, res, next) => {
   try {
-    const { email } = req.body;
-    const user = await UserModel.findByEmail(email);
-
-    // Security practice: don't reveal if user doesn't exist
-    if (!user) {
-      return res.status(200).json({
-        success: true,
-        message: 'Если указанный адрес зарегистрирован, ссылка для сброса отправлена.'
-      });
-    }
-
-    // Generate reset token valid for 1 hour
-    const resetToken = crypto.randomBytes(32).toString('hex');
-    const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
-
-    await UserModel.setResetToken(email, resetToken, expiresAt);
-
-    return res.status(200).json({
-      success: true,
-      message: 'Инструкции по восстановлению пароля сгенерированы.',
-      // For development/testing ease:
-      debugResetToken: resetToken,
-      resetLink: `/password-reset?token=${resetToken}`
+    return res.status(503).json({
+      success: false,
+      message: 'Восстановление пароля по email пока не настроено. Обратитесь в поддержку.'
     });
   } catch (error) {
     next(error);
