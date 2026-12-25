@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
+import joinPhoto from "../assets/f2113d2d-25ef-4434-a362-2db908125531.jpg";
+import beatExLogo from "../assets/BeatEx.png";
 import Footer from "../components/Footer";
 import CategoriesNav from "../components/CategoriesNav";
 import { authService } from "../services/authService";
@@ -273,13 +275,13 @@ function Join() {
                     <div className="col-lg-5 d-none d-lg-block">
                         <img
                             className="img-fluid h-100 w-100 object-fit-cover"
-                            src="/src/assets/f2113d2d-25ef-4434-a362-2db908125531.jpg"
+                            src={joinPhoto}
                             alt="Vertical banner"
                         />
                     </div>
                     <div className="col-12 col-lg-7 py-4 px-3 px-md-5">
                         <div className="row d-flex justify-content-center">
-                            <img src="/src/assets/BeatEx.png" alt="BeatEx" style={{ width: '160px' }} />
+                            <img src={beatExLogo} alt="BeatEx" style={{ width: '160px' }} />
                         </div>
                         <Login />
                     </div>

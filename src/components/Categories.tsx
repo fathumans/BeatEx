@@ -1,81 +1,48 @@
-function Categories(){
+import beatsImage from '../assets/BitCategory.jpg';
+import melodyImage from '../assets/MelodyCategory.jpg';
+import drumImage from '../assets/DrumPartyCategory.jpg';
+import loopsImage from '../assets/LoopsCategory.jpg';
+import textImage from '../assets/TextCategory.jpg';
+import mixImage from '../assets/MixCategory.jpg';
+import remixImage from '../assets/RemixCategory.jpg';
+import coverImage from '../assets/AlbumCover.jpg';
+
+const categories = [
+    { title: 'Биты', detail: 'Найди основу трека', image: beatsImage, href: '/beat' },
+    { title: 'Мелодии', detail: 'Лови настроение', image: melodyImage, href: '/Melody' },
+    { title: 'Драм-партии', detail: 'Собери свой грув', image: drumImage, href: '/DrumParty' },
+    { title: 'Лупы', detail: 'Создавай быстрее', image: loopsImage, href: '/Loops' },
+    { title: 'Тексты', detail: 'Найди свои слова', image: textImage, href: '/Text' },
+    { title: 'Сведение', detail: 'Подчеркни звучание', image: mixImage, href: '/Mix' },
+    { title: 'Ремиксы', detail: 'Посмотри иначе', image: remixImage, href: '/Remix' },
+    { title: 'Обложки', detail: 'Оформи релиз', image: coverImage, href: '/TrackCover' }
+];
+
+function Categories() {
     return (
-        <>
-            <div className="container-fluid mt-5 mb-2 border-top border-bottom">
-                <h1 className="text-center p-3">Категории</h1>
+        <section className="category-section container">
+            <div className="section-heading">
+                <div>
+                    <p className="eyebrow">ОТ ПЕРВОЙ ИДЕИ ДО ГОТОВОГО ТРЕКА</p>
+                    <h2>Найди свой звук</h2>
+                </div>
+                <span>8 направлений для музыкантов и создателей</span>
             </div>
-        <div className="container p-5 text-center mb-5">
-            <div className="row row-cols-md-4 justify-content-center align-items-center p-4">
-                <a className="icon-link" href="/beat">
-                    <div className="card1 border-0">
-                        <div className="card1-inner">
-                            <div className="card1-front">
-                                <img src='src/assets/BitCategory.jpg' className="img-thumbnail" style={{borderRadius: '40px'}} alt="Биты" title='Биты'/>
-                            </div>
-                            <div className="card1-back" >
-                                <text className="card1-text"> Биты </text>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <a className="icon-link" href="/Melody">
-                    <div className="card1 border-0">
-                        <div className="card1-innerCenterLeft">
-                            <div className="card1-front">
-                                <img src='src/assets/MelodyCategory.jpg' className="img-thumbnail shadow-lg" style={{borderRadius: '40px'}} alt='Мелодии' />
-                            </div>
-                            <div className="card1-backCenterLeft">
-                                <text className="card1-text"> Мелодии </text>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <a className="icon-link" href="/DrumParty">
-                    <div className="card1 border-0">
-                        <div className="card1-innerCenterRight">
-                            <div className="card1-front">
-                                <img src='src/assets/DrumPartyCategory.jpg' className="img-thumbnail shadow-lg" style={{borderRadius: '40px'}} alt='ДрамПати'/>
-                            </div>
-                            <div className="card1-backCenterRight" >
-                                <text className="card1-text"> ДрамПати </text>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <a className="icon-link" href="/Loops">
-                    <div className="card1 border-0">
-                        <div className="card1-innerLeft">
-                            <div className="card1-front">
-                                <img src='src/assets/LoopsCategory.jpg' className="img-thumbnail shadow-lg" style={{borderRadius: '40px'}} alt='Loop`ы'/>
-                            </div>
-                            <div className="card1-back" >
-                                <text className="card1-text"> Loop`ы </text>
-                            </div>
-                        </div>
-                    </div>
-                </a>
+            <div className="category-grid">
+                {categories.map((category, index) => (
+                    <a className={`category-card category-card-${index + 1}`} href={category.href} key={category.title}>
+                        <img src={category.image} alt="" loading="lazy" />
+                        <span className="category-card-overlay" />
+                        <span className="category-card-copy">
+                            <strong>{category.title}</strong>
+                            <small>{category.detail}</small>
+                        </span>
+                        <span className="category-card-arrow" aria-hidden="true">↗</span>
+                    </a>
+                ))}
             </div>
-            <div className="row row-cols-md-4 justify-content-center align-items-center p-4">
-                <a href="/Text">
-                    <img src='src/assets/TextCategory.jpg' className="img-thumbnail shadow-lg"
-                         style={{borderRadius: '40px'}} alt='Тексты'/>
-                </a>
-                <a href="/Mix">
-                    <img src='src/assets/MixCategory.jpg' className="img-thumbnail shadow-lg"
-                         style={{borderRadius: '40px'}} alt='Сведение'/>
-                </a>
-                <a href="/Remix">
-                    <img src='src/assets/RemixCategory.jpg' className="img-thumbnail shadow-lg"
-                         style={{borderRadius: '40px'}} alt='Ремиксы'/>
-                </a>
-                <a href="/TrackCover">
-                    <img src='src/assets/AlbumCover.jpg' className="img-thumbnail shadow-lg"
-                         style={{borderRadius: '40px'}} alt='Обложки'/>
-                </a>
-            </div>
-        </div>
-        </>
-    )
+        </section>
+    );
 }
 
 export default Categories;

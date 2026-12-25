@@ -1,10 +1,13 @@
+import artistBanner from '../assets/ArtistBanner.gif';
+import artistAvatar from '../assets/AritistAvatar.png';
+
 function ArtistCard(){
     return (
         <div className="col-auto">
             <div className="card border-black">
-                <img src='src/assets/ArtistBanner.gif' alt='...' className="card-img-top img-fluid"/>
+                <img src={artistBanner} alt='Обложка профиля музыканта' className="card-img-top img-fluid"/>
                 <a className="icon-link" href="/Artist">
-                    <img src='src/assets/AritistAvatar.png' alt='...' className="card-img-overlay d-flex align-self-center ms-1 mb-4" style={{width: 64, height: 64, padding: 0, borderRadius: 100}}/>
+                    <img src={artistAvatar} alt='Аватар автора' className="card-img-overlay d-flex align-self-center ms-1 mb-4" style={{width: 64, height: 64, padding: 0, borderRadius: 100}}/>
                 </a>
                 <div className="card-text border-top border-black border-opacity-50">
                     <div className="row row-cols-auto d-flex align-items-center p-1">

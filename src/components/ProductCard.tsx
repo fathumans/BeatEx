@@ -1,9 +1,11 @@
+import artistBanner from '../assets/ArtistBanner.gif';
+
 function ProductCard(){
     return (
         <div className="card" style={{width:220, height:237}}>
             <a className="icon-link" href="/Product">
                 <div className="card-img">
-                    <img src="src/assets/ArtistBanner.gif" alt='...' height='130' className="card-img"/>
+                    <img src={artistBanner} alt='Обложка музыкального проекта' height='130' className="card-img"/>
                 </div>
             </a>
             <div className="card-text">

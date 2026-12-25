@@ -11,7 +11,9 @@ import Artist from "./pages/artist.tsx";
 import Product from "./pages/product.tsx";
 import Join from "./pages/join.tsx";
 import PasswordReset from "./pages/password-reset.tsx";
-import ThemeSelector from "./components/ThemeSelector.tsx";
+import CategoryPage from "./pages/category.tsx";
+import Community from "./pages/community.tsx";
+import Messages from "./pages/messages.tsx";
 
 
 const router = createBrowserRouter([
@@ -48,8 +50,24 @@ const router = createBrowserRouter([
         element: <Artist />,
     },
     {
+        path: "/artist/:id",
+        element: <Artist />,
+    },
+    {
+        path: "/community",
+        element: <Community />,
+    },
+    {
+        path: "/messages",
+        element: <Messages />,
+    },
+    {
         path: "/product",
         element: <Product />,
+    },
+    {
+        path: "/:category",
+        element: <CategoryPage />,
     }
 ]);
 

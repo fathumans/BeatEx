@@ -8,9 +8,9 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "server": "npm --prefix backend run dev",
-    "server:start": "npm --prefix backend start",
-    "db:init": "npm --prefix backend run db:init"
+    "server": "cd backend && .venv/bin/python run.py --reload",
+    "server:start": "cd backend && .venv/bin/python run.py",
+    "db:init": "cd backend && .venv/bin/python -m src.db"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",

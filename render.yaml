@@ -1,10 +1,10 @@
 services:
   - type: web
     name: beatex-api
-    runtime: node
+    runtime: python
     rootDir: backend
-    buildCommand: npm ci
-    startCommand: npm start
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
     plan: free
     healthCheckPath: /api/ping
     envVars:

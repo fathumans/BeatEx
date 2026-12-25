@@ -2,14 +2,10 @@ import { useState, useEffect } from "react";
 import ArtistCard from "./ArtistCard";
 
 const InfiniteScroll = () => {
-    const [items, setItems] = useState([]);
+    const [items, setItems] = useState<number[]>([1]);
     const [loading, setLoading] = useState(false);
-// Функция для генерации новых элементов
     const generateNewItems = () => {
-        const newItems = Array({ length: 1 }, (index: number) => {
-            return items.length + index + 1;
-        });
-        setItems((prevItems) => [...prevItems, ...newItems]);
+        setItems((prevItems) => [...prevItems, prevItems.length + 1]);
     };
 
 
@@ -36,11 +32,6 @@ const InfiniteScroll = () => {
     }, [items, loading]);
 
 
-    useEffect(() => {
-        generateNewItems();
-    }, []);
-
-
     const CustomElement = () => (
         <div className="row mt-3">
             <div className="col">
@@ -60,7 +51,7 @@ const InfiniteScroll = () => {
 
     return (
         <div>
-            {items.map(() => (<CustomElement />))}
+            {items.map((id) => (<CustomElement key={id} />))}
             {loading && <p className="text-center m-3">
                 <div className="spinner-border" role="status">
                     <span className="visually-hidden">Loading...</span>

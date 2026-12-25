@@ -1,5 +1,9 @@
 import { useState, useEffect } from "react";
 import { authService, User } from "../services/authService";
+import beatExLogo from "../assets/BeatEx.png";
+import defaultAvatar from "../assets/AritistAvatar.png";
+
+const getAvatar = (url?: string) => url && !url.startsWith('/src/assets/') ? url : defaultAvatar;
 
 function Header() {
     const [user, setUser] = useState<User | null>(null);
@@ -33,11 +37,13 @@ function Header() {
             <div className="container-fluid">
                 <div className="d-flex flex-wrap align-items-center justify-content-between">
                     <a className="navbar-brand my-1" href="/home">
-                        <img src="/src/assets/BeatEx.png" alt="Beat.ex" width="100" height="24" />
+                        <img src={beatExLogo} alt="Beat.ex" width="100" height="24" />
                     </a>
 
                     <ul className="nav flex-fill col-lg-4 me-lg-auto mb-2 justify-content-md-center mb-md-0">
                         <li><a href="/artist" className="nav-link px-3 text-black">Аккаунт</a></li>
+                        <li><a href="/community" className="nav-link px-3 text-black">Авторы</a></li>
+                        {user && <li><a href="/messages" className="nav-link px-3 text-black">Сообщения</a></li>}
                         <li><a href="/product" className="nav-link px-3 text-black">Продукт</a></li>
                         <li><a href="/subscription" className="nav-link px-3 text-black">Подписка</a></li>
                         <li><a href="/about" className="nav-link px-3 text-black">About</a></li>
@@ -47,7 +53,7 @@ function Header() {
                         <div className="d-flex align-items-center gap-3">
                             <a href="/artist" className="text-decoration-none d-flex align-items-center gap-2 text-dark">
                                 <img
-                                    src={user.avatarUrl || "/src/assets/AritistAvatar.png"}
+                                    src={getAvatar(user.avatarUrl)}
                                     alt="avatar"
                                     className="rounded-circle border"
                                     style={{ width: 38, height: 38, objectFit: "cover" }}

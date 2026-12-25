@@ -1,3 +1,7 @@
+import artistBanner from '../assets/ArtistBanner.gif';
+import artistAvatar from '../assets/AritistAvatar.png';
+import soundWave from '../assets/sound wave.jpg';
+
 function ProductCardLarge(){
     return (
         <div className="container">
@@ -8,10 +12,10 @@ function ProductCardLarge(){
                 <div className="col-auto">
                     <div className="card" style={{width:350, height:400}}>
                         <div className="card-img">
-                            <img src="src/assets/ArtistBanner.gif" alt='...' height='250' className="card-img"/>
+                            <img src={artistBanner} alt='Обложка музыкального проекта' height='250' className="card-img"/>
                             <div className="card-img-overlay d-flex align-self-center" style={{padding: 5}}>
                                 <a className="icon-link" href="/Artist">
-                                    <img src="src/assets/AritistAvatar.png" alt='avatar' style={{width: 96, height: 96, padding: 0, borderRadius:'100%'}} />
+                                    <img src={artistAvatar} alt='Аватар автора' style={{width: 96, height: 96, padding: 0, borderRadius:'100%'}} />
                                 </a>
                             </div>
                         </div>
@@ -57,7 +61,7 @@ function ProductCardLarge(){
                                 d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/>
                         </svg>
                     </button>
-                    <img src="src/assets/sound wave.jpg" alt='...'/>
+                    <img src={soundWave} alt='Звуковая волна' />
                 </div>
             </div>
         </div>

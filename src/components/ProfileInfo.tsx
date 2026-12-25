@@ -1,80 +1,65 @@
-import PortfolioCard from "./PortfolioCard";
+import { Link } from 'react-router-dom';
+import { User } from '../services/authService';
+import beatsImage from '../assets/BitCategory.jpg';
+import melodyImage from '../assets/MelodyCategory.jpg';
+import mixImage from '../assets/MixCategory.jpg';
+import coverImage from '../assets/AlbumCover.jpg';
 
-function ProfileInfo(){
-    return (
-        <div className="container mt-3">
-            <div className="row">
-                <div className="col-auto">
-                    <svg width="250" height="400" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="1" y="1" width="250" height="400" fill='gray' rx="15" ry="15"/>
-                        <text x='50' y='50' fill='black'>info about user</text>
-                    </svg>
-                </div>
-                <div className="col">
-                    <div className="container">
-                        <div className="row">
-                            <h4> Коллаборации </h4>
-                            <div className="row">
-                                <div className="col-auto">
-                                    <a className="icon-link" href="/Artist">
-                                        <img src='src/assets/AritistAvatar.png' alt='...' className="card-img" style={{width: 80, height: 80, padding: 0, borderRadius: 100}}/>
-                                    </a>
-                                </div>
+const directions = [
+  { title: 'Биты', note: 'Найди свой звук', image: beatsImage, href: '/beat' },
+  { title: 'Мелодии', note: 'Начни с идеи', image: melodyImage, href: '/Melody' },
+  { title: 'Сведение', note: 'Доведи трек до формы', image: mixImage, href: '/Mix' },
+  { title: 'Обложки', note: 'Создай первое впечатление', image: coverImage, href: '/TrackCover' }
+];
 
-                                <div className="col-auto">
-                                    <a className="icon-link" href="/Artist">
-                                        <img src='src/assets/AritistAvatar.png' alt='...' className="card-img" style={{width: 80, height: 80, padding: 0, borderRadius: 100}}/>
-                                    </a>
-                                </div>
-                                <div className="col-auto">
-                                    <a className="icon-link" href="/Artist">
-                                        <img src='src/assets/AritistAvatar.png' alt='...' className="card-img" style={{width: 80, height: 80, padding: 0, borderRadius: 100}}/>
-                                    </a>
-                                </div>
-                                <div className="col-auto">
-                                    <a className="icon-link" href="/Artist">
-                                        <img src='src/assets/AritistAvatar.png' alt='...' className="card-img" style={{width: 80, height: 80, padding: 0, borderRadius: 100}}/>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="row">
-                            <div className="col">
-                                <h3> Портфолио </h3>
-                            </div>
-                            <div className="col-auto">
-                                <button className='btn dropdown me-5 border-0'> Показать все ~ </button>
-                            </div>
-                        </div>
-                        <div className="row row-cols-auto">
-                            <div className="col">
-                                <PortfolioCard />
-                            </div>
-                            <div className="col">
-                                <PortfolioCard />
-                            </div>
-                            <div className="col">
-                                <PortfolioCard />
-                            </div>
-                            <div className="col">
-                                <PortfolioCard />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <h2 className="mt-5 mb-3">Статистика</h2>
-            <div className="row row-cols-auto text-center">
-                <div className="col-5 bg-light rounded-3">
-                    <h3>Количество сделок:</h3>
-                </div>
-                <div className="col-2" />
-                <div className="col-5 bg-light rounded-3">
-                    <h3>Количество сделок за месяц: </h3>
-                </div>
-            </div>
+function ProfileInfo({ user }: { user: User }) {
+  const memberSince = user.createdAt
+    ? new Date(user.createdAt).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })
+    : 'Недавно';
+
+  return (
+    <div className="container profile-content">
+      <section className="profile-about-card">
+        <div className="profile-section-heading">
+          <div>
+            <p className="eyebrow">ABOUT THE ARTIST</p>
+            <h2>О создателе</h2>
+          </div>
+          <span className="profile-member-since">На BeatEx с {memberSince}</span>
         </div>
-    )
+        <p className="profile-bio">
+          {user.bio?.trim() || 'Автор пока не добавил описание. Здесь скоро появятся его музыка, интересы и идеи для совместных проектов.'}
+        </p>
+        <div className="profile-tags">
+          <span>Музыка</span>
+          <span>Коллаборации</span>
+          <span>Новые идеи</span>
+        </div>
+      </section>
+
+      <section className="profile-discover-section">
+        <div className="profile-section-heading">
+          <div>
+            <p className="eyebrow">EXPLORE BEATEX</p>
+            <h2>Найди своё направление</h2>
+          </div>
+          <Link to="/home" className="profile-text-link">Вся площадка <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className="profile-direction-grid">
+          {directions.map((direction, index) => (
+            <Link className={`profile-direction-card profile-direction-card-${index + 1}`} to={direction.href} key={direction.title}>
+              <img src={direction.image} alt="" loading="lazy" />
+              <span className="profile-direction-copy">
+                <strong>{direction.title}</strong>
+                <small>{direction.note}</small>
+              </span>
+              <span className="profile-direction-arrow" aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
 }
 
-export default ProfileInfo
+export default ProfileInfo;

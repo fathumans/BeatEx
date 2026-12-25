@@ -1,59 +1,41 @@
-function TopCard(){
+import beatsImage from '../assets/BitBanner.webp';
+import melodyImage from '../assets/MelodyCategory.jpg';
+import drumImage from '../assets/DrumPartyCategory.jpg';
+import remixImage from '../assets/RemixCategory.jpg';
+
+const moods = [
+    { title: 'After hours', subtitle: 'Тёмные биты и ночные идеи', image: beatsImage, link: '/beat', label: '01 / BEATS' },
+    { title: 'Soft focus', subtitle: 'Мелодии с большим воздухом', image: melodyImage, link: '/Melody', label: '02 / MELODIES' },
+    { title: 'In the pocket', subtitle: 'Ритм, который держит трек', image: drumImage, link: '/DrumParty', label: '03 / RHYTHM' },
+    { title: 'Flip the feeling', subtitle: 'Знакомое в новом звучании', image: remixImage, link: '/Remix', label: '04 / REMIX' }
+];
+
+function TopCard() {
     return (
-        <>
-            <div className=" text-center fs-2 fw-medium p-4"> Лучшие авторы за месяц</div>
-            <div className="container-fluid row row-cols-md-5 g-5 justify-content-center align-items-center p-4">
-                <div className="col">
-                    <div className="card h-100 shadow">
-                        <img src="https://loremflickr.com/400/225" className="card-img-top" alt="..." />
-                        <div className="card-body">
-                            <h5 className="card-title">Nickname</h5>
-                            <div className="row row-cols-auto">
-                                <text className="text">Rating:</text>
-                            </div>
-                            <p className="card-text">profile info</p>
-                        </div>
-                    </div>
+        <section className="mood-section container">
+            <div className="section-heading">
+                <div>
+                    <p className="eyebrow">LISTEN · CREATE · CONNECT</p>
+                    <h2>С чего начнётся твой следующий трек?</h2>
                 </div>
-                <div className="col">
-                    <div className="card h-100 shadow">
-                        <img src="https://loremflickr.com/400/225" className="card-img-top" alt="..." />
-                        <div className="card-body">
-                            <h5 className="card-title">Nickname</h5>
-                            <div className="row row-cols-auto">
-                                <text className="text">Rating:</text>
-                            </div>
-                            <p className="card-text">profile info</p>
-                        </div>
-                    </div>
-                </div>
-                <div className="col">
-                    <div className="card h-100 shadow">
-                        <img src="https://loremflickr.com/400/225" className="card-img-top" alt="..." />
-                        <div className="card-body">
-                            <h5 className="card-title">Nickname</h5>
-                            <div className="row row-cols-auto">
-                                <text className="text">Rating:</text>
-                            </div>
-                            <p className="card-text">profile info</p>
-                        </div>
-                    </div>
-                </div>
-                <div className="col">
-                    <div className="card h-100 shadow">
-                        <img src="https://loremflickr.com/400/225" className="card-img-top" alt="..." />
-                        <div className="card-body">
-                            <h5 className="card-title">Nickname</h5>
-                            <div className="row row-cols-auto">
-                                <text className="text">Rating:</text>
-                            </div>
-                            <p className="card-text">profile info</p>
-                        </div>
-                    </div>
-                </div>
+                <span>Свежие идеи для новой музыки</span>
             </div>
-        </>
-    )
+            <div className="mood-grid">
+                {moods.map((mood) => (
+                    <a className="mood-card" href={mood.link} key={mood.title}>
+                        <img src={mood.image} alt="" loading="lazy" />
+                        <span className="mood-card-shade" />
+                        <span className="mood-card-label">{mood.label}</span>
+                        <span className="mood-card-copy">
+                            <strong>{mood.title}</strong>
+                            <small>{mood.subtitle}</small>
+                        </span>
+                        <span className="mood-card-arrow" aria-hidden="true">↗</span>
+                    </a>
+                ))}
+            </div>
+        </section>
+    );
 }
 
 export default TopCard;

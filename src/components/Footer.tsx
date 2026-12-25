@@ -10,12 +10,12 @@ function Footer() {
                 <ul className="nav col-md-8 justify-content-end d-flex">
                     <li className="nav-item col-auto">
                         <a className="nav-link py-2 px-0 px-lg-2" href="https://t.me/musicBitex" target="_blank" rel="noopener">
-                            <img src="src/assets/telegram.png" alt="Telegram" width="32" height="32"/>
+                            <img src='../assets/telegram.png' alt="Telegram" width="32" height="32"/>
                         </a>
                     </li>
                     <li className="nav-item col-auto">
                         <a className="nav-link py-2 px-0 px-lg-2" href="https://vk.com/club229311527" target="_blank" rel="noopener">
-                            <img src="src/assets/vkontakte.png" alt="Vk" width="32" height="32"/>
+                            <img src='../assets/vkontakte.png' alt="Vk" width="32" height="32"/>
                         </a>
                     </li>
                 </ul>

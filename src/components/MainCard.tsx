@@ -1,23 +1,18 @@
+import studioHero from '../assets/BitBanner.webp';
+
 function MainCard(){
     return (
-            <div className="card container mt-4 mb-4 border-0 bg-transparent" >
-                <img src="src/assets/timebanner.png" className="img-fluid rounded-5" alt="..."/>
-                <div className="card-img-overlay row text-center d-flex align-items-end">
-                    <div className="row row-cols-auto">
-                        <div className="col-3 d-flex align-items-center justify-content-center">
-                            <text className="p-3" style={{fontStyle:'Arial', fontSize:64, fontKerning:'none', borderRadius:15 }}></text>
-                        </div>
-                        <div className="col-6 d-flex align-items-end justify-content-center">
-                            <form className="input-group" style={{width: 520}} role="search">
-                                <input type="search" className="form-control shadow-none" style={{borderRadius: 50}} placeholder="Искать..." aria-label="seacrh"/>
-                            </form>
-                        </div>
-                        <div className="col-3 p-3" style={{borderRadius:15}} >
-                            <h4 className="lh-base" style={{fontSize:'medium', fontFamily:'Arial', fontWeight:'lighter'}}></h4>
-                        </div>
-                    </div>
-                </div>
+        <section className="home-hero container">
+            <img src={studioHero} className="home-hero-image" alt="Музыкальная студия с рабочим местом продюсера" />
+            <div className="home-hero-shade" />
+            <div className="home-hero-content">
+                <p className="eyebrow">МУЗЫКАЛЬНАЯ ПЛОЩАДКА</p>
+                <h1>Твой звук.<br/><span>Твои люди.</span></h1>
+                <p>Биты, идеи и коллаборации — всё начинается с одного знакомства.</p>
+                <a className="btn btn-light rounded-pill px-4 py-3" href="/beat">Исследовать каталог <span aria-hidden="true">↗</span></a>
             </div>
+            <div className="home-hero-caption"><span>01</span> PRODUCERS · ARTISTS · SOUND</div>
+        </section>
 
     )
 }

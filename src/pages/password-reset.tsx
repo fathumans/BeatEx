@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
+import beatExLogo from "../assets/BeatEx.png";
 import Footer from "../components/Footer";
 import CategoriesNav from "../components/CategoriesNav";
 import { authService } from "../services/authService";
@@ -98,7 +99,7 @@ function PasswordReset() {
                     <div className="col-12 col-md-8 col-lg-6">
                         <div className="card shadow-sm border-0 rounded-4 p-4">
                             <div className="text-center mb-4">
-                                <img src="/src/assets/BeatEx.png" alt="BeatEx" style={{ width: "140px" }} />
+                                <img src={beatExLogo} alt="BeatEx" style={{ width: "140px" }} />
                                 <h3 className="mt-3">Восстановление пароля</h3>
                                 <p className="text-muted">
                                     {token ? "Придумайте новый надежный пароль" : "Введите ваш email для получения ссылки сброса"}

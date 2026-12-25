@@ -1,10 +1,12 @@
 function JoinNow(){
     return (
 
-        <div className="container-fluid row-cols-auto bg-light text-center p-5 gx-4 w-50" style={{borderRadius:30}}>
-            <h2>Присоеденись и получи то, о чем давно мечтал</h2>
-            <a href="/join" className="btn nav1 mt-5 btn-lg" role="button" aria-disabled="true">Зарегистрироваться</a>
-        </div>
+        <section className="join-now container">
+            <div className="join-now-note" aria-hidden="true">♫</div>
+            <p className="eyebrow">MAKE YOUR NEXT MOVE</p>
+            <h2>Следующий трек<br/>начинается <span>с тебя.</span></h2>
+            <a href="/join" className="btn btn-light rounded-pill px-4 py-3">Присоединиться к BeatEx <span aria-hidden="true">↗</span></a>
+        </section>
     )
 }
 

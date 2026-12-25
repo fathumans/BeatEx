@@ -3,6 +3,7 @@ import Footer from "../components/Footer";
 import CategoriesNav from "../components/CategoriesNav";
 import InfiniteScroll from "../components/InfiniteScroll";
 import ArtistCard from "../components/ArtistCard";
+import bitBanner from "../assets/BitBanner.webp";
 
 
 function Beat() {
@@ -11,7 +12,7 @@ function Beat() {
             <Header/>
             <CategoriesNav/>
                 <div className="card container mt-4 mb-4 shadow-sm" style={{padding:0, width: 1440, height: 600}}>
-                    <img src="src/assets/BitBanner.png" className="card-img img-thumbnail" alt="..."  style={{width: 1440, height: 600, }}/>
+                    <img src={bitBanner} className="card-img img-thumbnail" alt="Музыкальная студия для продюсеров"  style={{width: 1440, height: 600, }}/>
                     <div className="card-img-overlay row text-center d-flex align-items-end">
                         <div className="row row-cols-3">
                             <div className="col-3 d-flex align-items-center justify-content-center">
